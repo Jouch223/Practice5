@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smiley Face with Canvas (Centered & Larger)</title>
+  <style>
+    /* Center the canvas on the screen */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Full viewport height */
+      margin: 0;
+      background-color: #f0f0f0; /* Light gray background */
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas element for drawing -->
+  <canvas id="myCanvas" width="500" height="500" style="border:1px solid #000000;"></canvas>
+
+  <script>
+    // Get the canvas element and its 2D drawing context
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Calculate the center of the canvas
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+
+    // Draw the face circle (made larger)
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 150, 0, 2 * Math.PI); // radius increased from 100 → 150
+    ctx.fillStyle = "yellow"; // Fill color for the face
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw left eye (adjusted relative to face center)
+    ctx.beginPath();
+    ctx.arc(centerX - 60, centerY - 50, 15, 0, 2 * Math.PI); // larger and repositioned
+    ctx.fillStyle = "black";
+    ctx.fill();
+
+    // Draw right eye (adjusted relative to face center)
+    ctx.beginPath();
+    ctx.arc(centerX + 60, centerY - 50, 15, 0, 2 * Math.PI);
+    ctx.fillStyle = "black";
+    ctx.fill();
+
+    // Draw smiling mouth (arc)
+    ctx.beginPath();
+    ctx.arc(centerX, centerY + 20, 90, 0, Math.PI, false); // larger mouth, lower position
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "black";
+    ctx.stroke();
+
+    // Draw text below face
+    ctx.font = "28px Arial";
+    ctx.fillStyle = "blue";
+    ctx.textAlign = "center"; // Center text horizontally
+    ctx.fillText("Keep Smiling!", centerX, centerY + 200); // placed below the smiley
+  </script>
+</body>
+</html>
